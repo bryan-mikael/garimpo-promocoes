@@ -1,9 +1,6 @@
 name: garimpo
 
 on:
-  schedule:
-    # 07:00, 12:00, 17:00 e 22:00 no horario de Brasilia (UTC-3): uma rodada a cada 5 horas
-    - cron: "0 1,10,15,20 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

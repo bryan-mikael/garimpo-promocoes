@@ -1,0 +1,24 @@
+name: vigia-watchdog
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reiniciar o vigia se estiver parado
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ativos=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/vigia.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting")] | length')
+          echo "vigias ativos: $ativos"
+          if [ "$ativos" = "0" ]; then
+            gh workflow run vigia.yml
+            echo "vigia reiniciado"
+          fi

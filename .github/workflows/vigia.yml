@@ -1,0 +1,33 @@
+name: vigia
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: garimpo
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configurar git
+        run: |
+          git config user.name "garimpo-bot"
+          git config user.email "garimpo-bot@users.noreply.github.com"
+      - name: Vigiar o Discord
+        env:
+          GARIMPO_DATA: ${{ github.workspace }}/data
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python vigia.py
