@@ -1,0 +1,40 @@
+name: comando
+
+on:
+  schedule:
+    # confere o canal a cada 5 minutos
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: garimpo
+  cancel-in-progress: false
+
+jobs:
+  comando:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ler canal e rodar se pedido
+        env:
+          GARIMPO_DATA: ${{ github.workspace }}/data
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python comando.py
+      - name: Salvar estado
+        if: always()
+        run: |
+          git config user.name "garimpo-bot"
+          git config user.email "garimpo-bot@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "estado da busca $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
