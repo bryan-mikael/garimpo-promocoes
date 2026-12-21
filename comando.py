@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -93,6 +94,20 @@ def eh_pedido(msg, meu_id, guia):
     return bool(re.search(r"\bbuscar\b", normaliza(texto)))
 
 
+def _digitando(tok, canal, parar):
+    """Mantem o 'digitando...' no canal enquanto a busca roda (POST /typing a cada 7s)."""
+    url = "https://discord.com/api/v10/channels/%s/typing" % canal
+    cabecalhos = {"Authorization": "Bot " + tok, "User-Agent": "DiscordBot (atlas-garimpo, 1.0)"}
+    while not parar.is_set():
+        try:
+            req = urllib.request.Request(url, data=b"", method="POST", headers=cabecalhos)
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                resp.read()
+        except Exception as e:
+            print("falha no indicador de digitando:", e)
+        parar.wait(7)
+
+
 def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     status, eu = api("/users/@me")
@@ -136,7 +151,14 @@ def main():
     })
     t0 = time.time()
     aqui = os.path.dirname(os.path.abspath(__file__))
-    r = subprocess.run([sys.executable, os.path.join(aqui, "garimpo.py"), "buscar", "--limite", str(LIMITE)])
+    parar = threading.Event()
+    fio = threading.Thread(target=_digitando, args=(token(), CANAL, parar), daemon=True)
+    fio.start()
+    try:
+        r = subprocess.run([sys.executable, os.path.join(aqui, "garimpo.py"), "buscar", "--limite", str(LIMITE)])
+    finally:
+        parar.set()
+        fio.join(timeout=3)
     print("busca terminou em %.0fs com codigo %s" % (time.time() - t0, r.returncode))
     if r.returncode != 0:
         api("/channels/%s/messages" % CANAL, "POST", {
