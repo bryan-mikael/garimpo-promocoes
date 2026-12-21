@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Le o canal do Discord em busca de um pedido "buscar" e dispara a rodada de 5 produtos."""
+"""Le o canal do Discord em busca de um pedido de busca e dispara a rodada de 5 produtos.
+
+O Discord esconde o texto de mensagens comuns de bots sem a permissao de conteudo,
+entao o pedido vale quando a pessoa responde a mensagem-guia do bot ou menciona o bot.
+"""
 import io
 import json
 import os
@@ -9,6 +13,7 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 
 try:
@@ -20,6 +25,10 @@ CANAL = os.environ.get("DISCORD_CANAL", "1584414129454846045")
 DATA_DIR = os.environ.get("GARIMPO_DATA") or "data"
 ESTADO = os.path.join(DATA_DIR, "comando.json")
 LIMITE = int(os.environ.get("GARIMPO_LIMITE_COMANDO", "5"))
+TEXTO_GUIA = (
+    "Para rodar uma busca de ate %d produtos, responda esta mensagem com **buscar** "
+    "ou me marque aqui no canal (@ATLAS AUTOMATO)."
+)
 
 
 def token():
@@ -72,8 +81,22 @@ def normaliza(texto):
     return "".join(c for c in t if not unicodedata.combining(c))
 
 
+def eh_pedido(msg, meu_id, guia):
+    if msg.get("webhook_id") or (msg.get("author") or {}).get("bot"):
+        return False
+    ref = msg.get("referenced_message") or {}
+    if guia and str(ref.get("id") or "") == str(guia):
+        return True
+    texto = msg.get("content") or ""
+    if meu_id and (("<%s>" % meu_id) in texto or ("<@!%s>" % meu_id) in texto):
+        return True
+    return bool(re.search(r"\bbuscar\b", normaliza(texto)))
+
+
 def main():
     os.makedirs(DATA_DIR, exist_ok=True)
+    status, eu = api("/users/@me")
+    meu_id = (eu or {}).get("id") if status == 200 and isinstance(eu, dict) else ""
     status, msgs = api("/channels/%s/messages?limit=50" % CANAL)
     if status != 200 or not isinstance(msgs, list):
         print("nao consegui ler o canal (status %s): %s" % (status, str(msgs)[:200]))
@@ -81,21 +104,28 @@ def main():
     if not msgs:
         print("canal sem mensagens")
         return
+    estado = ler_json(ESTADO, {}) or {}
+    guia = str(estado.get("guia") or "")
+    if not guia:
+        texto = TEXTO_GUIA % LIMITE
+        st, criada = api("/channels/%s/messages" % CANAL, "POST", {"content": texto})
+        if st in (200, 201) and isinstance(criada, dict):
+            guia = str(criada.get("id") or "")
+            print("mensagem-guia criada:", guia)
+        else:
+            print("nao consegui criar a mensagem-guia (status %s): %s" % (st, str(criada)[:200]))
     maior = max(int(m["id"]) for m in msgs)
-    estado = ler_json(ESTADO, None)
-    if estado is None:
-        gravar_json(ESTADO, {"ultimo": str(maior)})
+    if not estado.get("ultimo"):
+        gravar_json(ESTADO, {"ultimo": str(maior), "guia": guia})
         print("baseline registrado:", maior)
         return
     ultimo = int(estado.get("ultimo") or 0)
     novos = sorted((m for m in msgs if int(m["id"]) > ultimo), key=lambda m: int(m["id"]))
     comando = None
     for m in novos:
-        if m.get("webhook_id") or (m.get("author") or {}).get("bot"):
-            continue
-        if re.search(r"\bbuscar\b", normaliza(m.get("content") or "")):
+        if eh_pedido(m, meu_id, guia):
             comando = m
-    gravar_json(ESTADO, {"ultimo": str(max(maior, ultimo))})
+    gravar_json(ESTADO, {"ultimo": str(max(maior, ultimo)), "guia": guia})
     if not comando:
         print("nenhum comando novo (%d mensagens novas)" % len(novos))
         return
