@@ -1,0 +1,179 @@
+{
+  "cidade": "Ariquemes/RO",
+  "atualizado": "2026-12-21 11:33",
+  "origem": "medição local (Google Maps, 21/12/2026) + ranking de vendas online (Mercado Livre/Shopee)",
+  "familias": {
+    "carregador": {
+      "rotulo": "Carregador/cabo",
+      "categoria": "celular",
+      "nivel": "alta",
+      "lojas_locais": 14,
+      "motivo": "14 lojas e assistências de celular em Ariquemes; carregador turbo é campeão de vendas online",
+      "fator_base": 1.7,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "cabo": {
+      "rotulo": "Cabo USB-C",
+      "categoria": "celular",
+      "nivel": "alta",
+      "lojas_locais": 14,
+      "motivo": "as mesmas lojas de acessório vendem cabo; cabo USB-C tem saída constante",
+      "fator_base": 1.7,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "capa": {
+      "rotulo": "Capa/película",
+      "categoria": "celular",
+      "nivel": "alta",
+      "lojas_locais": 14,
+      "motivo": "10+ lojas de capinha em Ariquemes (Império, Rei, Ponto, Premium, Majé, Sr. iPhone); capa anti-shock com +50 mil vendidos online",
+      "fator_base": 1.7,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "fone": {
+      "rotulo": "Fone/headset",
+      "categoria": "celular",
+      "nivel": "alta",
+      "lojas_locais": 14,
+      "motivo": "quase toda loja/assistência vende fone; fones TWS com dezenas de milhares de avaliações online",
+      "fator_base": 1.7,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "powerbank": {
+      "rotulo": "Power bank/CarPlay",
+      "categoria": "celular",
+      "nivel": "alta",
+      "lojas_locais": 14,
+      "motivo": "acessório de celular com procura em cidade de porte médio; poucas lojas locais oferecem",
+      "fator_base": 1.7,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "suporte": {
+      "rotulo": "Suporte de celular",
+      "categoria": "celular",
+      "nivel": "media_alta",
+      "lojas_locais": 14,
+      "motivo": "uso no carro e na moto é comum na região; 14 lojas de acessório concorrendo",
+      "fator_base": 1.6,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "periferico": {
+      "rotulo": "Mouse/teclado/webcam",
+      "categoria": "pc",
+      "nivel": "media",
+      "lojas_locais": 8,
+      "motivo": "assistências de informática (ON Tech, Introtech, Conserta Smart) e 37 empresas ativas do setor; balcão de periféricos é menor",
+      "fator_base": 1.5,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "hub": {
+      "rotulo": "Hub/adaptador",
+      "categoria": "pc",
+      "nivel": "media",
+      "lojas_locais": 8,
+      "motivo": "assistências de informática atendem, mas vitrine de acessório é pequena",
+      "fator_base": 1.5,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "filtro": {
+      "rotulo": "Filtro de linha/extensão",
+      "categoria": "pc",
+      "nivel": "media",
+      "lojas_locais": 8,
+      "motivo": "vendido em informática e utilidades; saída constante em casa e escritório",
+      "fator_base": 1.5,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "game": {
+      "rotulo": "Controle/game",
+      "categoria": "assistencia",
+      "nivel": "media",
+      "lojas_locais": 8,
+      "motivo": "ON Tech vende vídeo games e assistência; procura pontual",
+      "fator_base": 1.5,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "fatiador": {
+      "rotulo": "Fatiador/mandolina",
+      "categoria": "casa",
+      "nivel": "media",
+      "lojas_locais": 4,
+      "motivo": "só 3–4 lojas de utilidades domésticas em Ariquemes (Top Utilidades, Casa Bella, Mundo das Utilidades, Mult-Lar); fatiador inox tem +62 mil avaliações online",
+      "fator_base": 1.5,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "potes": {
+      "rotulo": "Potes/marmita",
+      "categoria": "casa",
+      "nivel": "media",
+      "lojas_locais": 4,
+      "motivo": "3–4 lojas de utilidades domésticas; potes herméticos vendem bem online, concorrência local fraca",
+      "fator_base": 1.5,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "termica": {
+      "rotulo": "Garrafa/copo térmico",
+      "categoria": "casa",
+      "nivel": "media",
+      "lojas_locais": 4,
+      "motivo": "3–4 lojas de utilidades; garrafa térmica inox 500 ml é top vendedor online",
+      "fator_base": 1.5,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    },
+    "organizador": {
+      "rotulo": "Organizador",
+      "categoria": "casa",
+      "nivel": "baixa",
+      "lojas_locais": 4,
+      "motivo": "poucas lojas de utilidades; organizador vende online, mas procura local é menor",
+      "fator_base": 1.4,
+      "ajuste": 0.0,
+      "vendas": 0,
+      "encalhes": 0
+    }
+  },
+  "referencias_preco_local": [
+    {
+      "produto": "Carregador 45W",
+      "fonte": "OLX Ariquemes",
+      "preco": 75.0
+    },
+    {
+      "produto": "Garrafa térmica (licitação pública)",
+      "fonte": "PNCP / Prefeitura de Ariquemes",
+      "preco": 77.49
+    },
+    {
+      "produto": "Garrafa térmica infantil Nautika 500ml",
+      "fonte": "Instagram Ariquemes",
+      "preco": 119.7
+    }
+  ],
+  "observacao_precos": "Lojas locais de Ariquemes quase não publicam preço online; os fatores foram mantidos com base nas lojas mapeadas e nessas referências locais, todas acima da venda sugerida."
+}

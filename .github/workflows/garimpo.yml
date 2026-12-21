@@ -1,0 +1,49 @@
+name: garimpo
+
+on:
+  schedule:
+    # 07:00, 12:00, 17:00 e 22:00 no horario de Brasilia (UTC-3): uma rodada a cada 5 horas
+    - cron: "0 1,10,15,20 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "So mostra o resultado, sem postar"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: garimpo
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar ofertas
+        env:
+          GARIMPO_DATA: ${{ github.workspace }}/data
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python garimpo.py buscar --dry-run
+          else
+            python garimpo.py buscar
+          fi
+      - name: Salvar estado
+        run: |
+          git config user.name "garimpo-bot"
+          git config user.email "garimpo-bot@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "estado da busca $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
